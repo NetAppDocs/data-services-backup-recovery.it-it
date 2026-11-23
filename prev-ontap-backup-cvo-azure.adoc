@@ -4,7 +4,7 @@ permalink: prev-ontap-backup-cvo-azure.html
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
 summary: Esegui il backup dei volumi Cloud Volumes ONTAP in Azure Blob storage con NetApp Backup and Recovery, verifica i requisiti, abilita il servizio e attiva i backup sui volumi. 
 ---
-= Esegui il backup di Cloud Volumes ONTAP in Azure Blob Storage con NetApp Backup and Recovery
+= Esegui il backup di Cloud Volumes ONTAP in Azure Blob con NetApp Backup and Recovery
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -32,10 +32,12 @@ Facoltativamente, è possibile connettersi a un sistema ONTAP secondario per i v
 
 image:diagram_cloud_backup_cvo_azure.png["Un diagramma che mostra come NetApp Backup and Recovery comunica con i volumi sui sistemi di origine e con l'archiviazione di destinazione in cui si trovano i file di backup."]
 
-Versioni ONTAP supportate:: È richiesto almeno ONTAP 9.8; si consiglia ONTAP 9.8P13 o versioni successive. Se utilizzi l'autenticazione Microsoft Entra ID per lo storage a oggetti di Azure, è necessario ONTAP 9.16.1 o versioni successive.
-Regioni di Azure supportate:: NetApp Backup and Recovery è supportato in tutte le regioni di Azure, comprese le regioni di Azure Government.
+Versioni ONTAP supportate:: È richiesto almeno ONTAP 9.8; si consiglia ONTAP 9.8P13 o versioni successive. È richiesto ONTAP 9.16.1 o versioni successive se utilizzi l'autenticazione Microsoft Entra ID per storage a oggetti.
+Regioni di Azure supportate:: NetApp Backup and Recovery è supportato in tutte le aree geografiche commerciali di Azure e nelle aree geografiche di Azure Government.
 +
 --
+NetApp Backup and Recovery è supportato anche nelle regioni Azure China (21Vianet) quando il Console agent viene distribuito in una regione Azure China (China East, China East 2, China East 3, China North, China North 2 o China North 3). Il Console agent utilizza automaticamente gli endpoint di gestione, accesso e Blob storage di Azure China in base alla propria regione. Un Console agent in un altro cloud Azure non può eseguire il backup in Azure China. Per informazioni dettagliate sui requisiti del Console agent in Azure China, vedi <<Prepara il tuo agente Console>>.
+
 Per impostazione predefinita, NetApp Backup and Recovery fornisce al contenitore Blob la ridondanza locale (LRS) per ottimizzare i costi.  È possibile modificare questa impostazione in Ridondanza di zona (ZRS) dopo aver attivato NetApp Backup and Recovery se si desidera assicurarsi che i dati vengano replicati tra zone diverse.  Consultare le istruzioni Microsoft per https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration?tabs=portal["modificando il modo in cui viene replicato il tuo account di archiviazione"^] .
 
 --
@@ -78,6 +80,8 @@ Se il tuo ambiente soddisfa questi requisiti, puoi selezionare `Entra ID` come t
 == Prepara il tuo agente Console
 
 L'agente Console può essere installato in un'area di Azure con accesso a Internet completo o limitato (modalità "standard" o "limitata"). https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Per i dettagli, vedere le modalità di distribuzione NetApp Console"^] .
+
+Per eseguire il backup in Azure China, distribuisci l'agente Console in una regione di Azure China in modalità standard (la modalità con restrizioni non è supportata). Consenti il traffico HTTPS outbound (porta 443) dall'agente Console verso `*.chinacloudapi.cn`, inclusi `login.chinacloudapi.cn` e `management.chinacloudapi.cn`, oltre agli altri endpoint richiesti dall'agente Console.
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Scopri di più sugli agenti della console"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["Distribuisci un agente Console in Azure in modalità standard (accesso completo a Internet)"^]
@@ -278,7 +282,7 @@ Puoi anche<<Mostra i comandi API>> nella fase di revisione, in modo da poter cop
 +
 Se la destinazione di Azure per i backup esiste come sistema nella pagina *Sistemi*, è possibile trascinare il cluster ONTAP nell'archivio oggetti BLOB di Azure.
 
-** Selezionare *Volumi* nella barra Backup e ripristino.  Dalla scheda Volumi, seleziona *Azioni*image:icon-action.png["Icona Azioni"] icona e seleziona *Attiva backup* per un singolo volume (che non abbia già abilitato la replica o il backup su storage di oggetti).
+** Seleziona *Volumi* nella barra Backup e ripristino. Dalla scheda Volumi, seleziona *Azioni* image:icon-action.png["Icona Azioni"] e scegli *Attiva backup* per un singolo volume (che non abbia già la replica o il backup su storage a oggetti abilitati).
 
 
 +
@@ -314,7 +318,7 @@ Se ai volumi scelti sono già applicati criteri di snapshot o replica, i criteri
 . Nella pagina Seleziona volumi, seleziona il volume o i volumi che desideri proteggere.
 +
 ** Facoltativamente, filtra le righe per visualizzare solo i volumi con determinati tipi di volume, stili e altro ancora, per semplificare la selezione.
-** Dopo aver selezionato il primo volume, è possibile selezionare tutti i volumi FlexVol .  (I volumi FlexGroup possono essere selezionati solo uno alla volta.)  Per eseguire il backup di tutti i volumi FlexVol esistenti, selezionare prima un volume e poi la casella nella riga del titolo.
+** Dopo aver selezionato il primo volume, puoi selezionare tutti i volumi FlexVol. (FlexGroup I volumi possono essere selezionati solo uno alla volta.) Per eseguire il backup di tutti i volumi FlexVol esistenti, seleziona prima un volume e poi la casella nella riga del titolo.
 ** Per eseguire il backup di singoli volumi, selezionare la casella per ciascun volume.
 
 
@@ -342,7 +346,7 @@ NOTE: Se i volumi scelti hanno policy di snapshot e replica diverse da quelle se
 .Passi
 . Nella pagina *Definisci strategia di backup*, scegli una o tutte le seguenti opzioni. Tutte e tre sono selezionate per impostazione predefinita:
 +
-** *Snapshot locali*: se si esegue la replica o il backup su un archivio di oggetti, è necessario creare snapshot locali.
+** *Snapshot locali*: se esegui la replica o il backup su storage a oggetti, devi creare snapshot locali.
 ** *Replica*: crea volumi replicati su un altro sistema di archiviazione ONTAP .
 ** *Backup*: esegue il backup dei volumi nell'archiviazione degli oggetti.
 
@@ -410,7 +414,7 @@ TIP: Se vuoi proteggere i tuoi file di backup da modifiche o eliminazioni, verif
 
 
 
-** *Chiave di crittografia*: se hai creato un nuovo account di archiviazione di Azure, immetti le informazioni sulla chiave di crittografia fornite dal provider.  Scegli se utilizzare le chiavi di crittografia predefinite di Azure oppure scegliere le chiavi gestite dal cliente dal tuo account Azure per gestire la crittografia dei tuoi dati.
+** *Chiave di crittografia*: se hai creato un nuovo account di storage di Azure, inserisci le informazioni sulla chiave di crittografia fornite dal provider. Scegli se usare le chiavi di crittografia predefinite di Azure oppure le tue chiavi gestite dal cliente dal tuo account Azure per gestire la crittografia dei dati.
 +
 Se si sceglie di utilizzare le chiavi gestite dal cliente, immettere il vault delle chiavi e le informazioni sulla chiave. https://docs.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview["Impara a usare le tue chiavi"^] .
 
@@ -457,7 +461,7 @@ Rivedi le tue selezioni e apporta le modifiche necessarie.
 
 .Passi
 . Nella pagina Revisione, rivedi le tue selezioni.
-. Se vuoi, seleziona la casella per *Sincronizzare automaticamente le etichette della policy di snapshot con le etichette delle policy di replica e di backup*. In questo modo vengono creati snapshot con un'etichetta che corrisponde alle etichette presenti nelle policy di replica e di backup.
+. Facoltativamente, seleziona la casella per *sincronizzare automaticamente le etichette della policy di snapshot con le etichette delle policy di replica e backup*. In questo modo crei snapshot con un'etichetta corrispondente alle etichette nelle policy di replica e backup.
 . Seleziona *Attiva backup*.
 
 

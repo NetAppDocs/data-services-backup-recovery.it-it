@@ -258,7 +258,7 @@ Questa operazione potrebbe comportare un aumento una tantum dei costi di lettura
 
 Se usi già la Console per gestire lo storage, un agente della Console è già installato. Se vuoi usare lo stesso agente della Console con NetApp Backup and Recovery, sei già a posto. Se invece devi usare un agente della Console diverso, installalo prima di iniziare l’implementazione del backup e recovery.
 
-NetApp Console offre diverse modalità di distribuzione che consentono di utilizzare la console in base alle proprie esigenze aziendali e di sicurezza.  La _modalità standard_ sfrutta il livello SaaS della console per fornire funzionalità complete, mentre la _modalità limitata_ e la _modalità privata_ sono disponibili per le organizzazioni con restrizioni di connettività.
+NetApp Console offre diverse modalità di implementazione che ti consentono di usare NetApp Console in un modo che soddisfa i tuoi requisiti aziendali e di sicurezza. La _modalità standard_ utilizza il livello SaaS di NetApp Console per fornire funzionalità complete, mentre la _modalità con restrizioni_ e la _modalità privata_ sono disponibili per le organizzazioni con restrizioni della connettività.
 
 https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Scopri di più sulle modalità di distribuzione NetApp Console"^].
 
@@ -280,6 +280,8 @@ Per un elenco delle posizioni valide degli agenti della console, fare riferiment
 * link:prev-ontap-backup-onprem-storagegrid.html["Eseguire il backup dei dati ONTAP locali su StorageGRID"]
 * link:prev-ontap-backup-onprem-ontaps3.html["Eseguire il backup ONTAP in sede su ONTAP S3"]
 
+
+Per eseguire il backup nello storage BLOB di Azure in Azure China (21Vianet), distribuisci l'agente Console in una regione Azure China in modalità standard. Per i dettagli, consulta le procedure di backup di Azure elencate sopra.
 
 
 

@@ -151,9 +151,9 @@ Per ripristinare un volume sono necessari il nome del sistema di origine, la mac
 . Dal menu Console, selezionare *Protezione > Backup e ripristino*.
 . Seleziona la scheda *Ripristina* per visualizzare la Restore Dashboard.
 . Dalla sezione _Sfoglia e ripristina_, seleziona *Ripristina volume*.
-. Nella pagina _Seleziona origine_, vai al file di backup per il volume che desideri ripristinare.  Selezionare il *sistema*, il *volume* e il file *backup* con la data/ora da cui si desidera effettuare il ripristino.
+. Nella pagina _Seleziona origine_, individua il file di backup del volume che vuoi ripristinare. Seleziona il *sistema*, il *volume* e lo *snapshot* con l'indicazione di data/ora da cui vuoi ripristinare. Quando effettui una selezione, passi automaticamente al sottopassaggio successivo del wizard.
 +
-La colonna *Posizione* indica se il file di backup (snapshot) è *Locale* (uno snapshot sul sistema di origine), *Secondario* (un volume replicato su un sistema ONTAP secondario) o *Storage a oggetti* (un file di backup in storage a oggetti). Scegli il file che vuoi ripristinare.
+La colonna *Posizione* indica se lo snapshot è *Locale* (uno snapshot sul sistema di origine), *Secondario* (un volume replicato su un sistema ONTAP secondario) o *Storage a oggetti* (un file di backup nello storage a oggetti). Scegli il file che desideri ripristinare.
 
 . Selezionare *Avanti*.
 +
@@ -241,8 +241,8 @@ image:diagram_browse_restore_file.png["Un diagramma che mostra il flusso per ese
 . Dal menu Console, selezionare *Protezione > Backup e ripristino*.
 . Seleziona la scheda *Ripristina* per visualizzare la Restore Dashboard.
 . Dalla sezione _Sfoglia e ripristina_, seleziona *Ripristina file o cartella*.
-. Nella pagina _Seleziona origine_, vai al file di backup per il volume che contiene la cartella o i file che desideri ripristinare.  Selezionare il *sistema*, il *volume* e il *backup* che presenta la data/ora da cui si desidera ripristinare i file.
-. Selezionare *Avanti* e verrà visualizzato l'elenco delle cartelle e dei file del backup del volume.
+. Nella pagina _Seleziona origine_, individua il file di backup del volume che contiene la cartella o i file che vuoi ripristinare. Seleziona il *sistema*, il *volume* e lo *snapshot* che riporta la data e l'ora da cui vuoi ripristinare i file. Quando effettui una selezione, passi automaticamente alla fase secondaria successiva del wizard.
+. Dopo aver selezionato un'istantanea, seleziona *Avanti* e viene visualizzato l'elenco delle cartelle e dei file del backup del volume.
 +
 Se si ripristinano cartelle o file da un file di backup che risiede in un livello di archiviazione, è possibile selezionare la Priorità di ripristino.
 

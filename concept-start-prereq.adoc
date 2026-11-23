@@ -465,6 +465,10 @@ NOTE: ONTAP 9.19.1 o versione successiva è richiesto per supportare più di sei
 NOTE: NetApp raccomanda vivamente di assegnare un indirizzo IP statico all'agente della Console utilizzato per i carichi di lavoro Kubernetes, per evitare problemi se l'indirizzo IP dell'agente cambia.
 
 * Un sistema ONTAP primario (i sistemi ASA r2 non sono supportati)
++
+** Amazon FSx for NetApp ONTAP è supportato come storage primario o secondario con l'architettura di backup da disco a disco. Il cluster Kubernetes deve essere un cluster autogestito in esecuzione su AWS.
+
+
 * NetApp Trident da 25.06 a 26.06
 * NetApp Trident Protect 26.08 o versioni successive (installato sul cluster Kubernetes durante la fase di rilevamento)
 * Un cluster Kubernetes - Le distribuzioni e le versioni di Kubernetes supportate includono quelle supportate da  https://docs.netapp.com/us-en/trident/trident-protect/trident-protect-requirements.html["Trident Protect"].
