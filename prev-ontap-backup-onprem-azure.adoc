@@ -59,7 +59,7 @@ Se hai già un agente Console distribuito nella tua rete virtuale di Azure o in 
 
 In caso contrario, sarà necessario creare un agente Console in una di queste posizioni per eseguire il backup dei dati ONTAP nell'archiviazione BLOB di Azure.  Non è possibile utilizzare un agente Console distribuito in un altro provider cloud.
 
-Per eseguire il backup in Azure Blob storage in Azure China (21Vianet), devi distribuire il Console agent in una regione di Azure China in modalità standard. Un Console agent che hai installato in locale, in una regione Azure commerciale o in Azure Government non può eseguire il backup in Azure China.
+Per eseguire il backup in Azure Blob storage in Azure China (21Vianet), devi distribuire il Console agent nella regione China North 3 in modalità standard. Un Console agent che hai installato in locale, in una regione commerciale di Azure o in Azure Government non può eseguire il backup in Azure China.
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Scopri di più sugli agenti della console"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["Installa un agente console in Azure"^]
@@ -186,7 +186,7 @@ Sarà necessario verificare i requisiti di licenza sia per Azure che per la cons
 
 Puoi creare backup da sistemi locali ad Azure Blob in tutte le aree geografiche commerciali di Azure e nelle aree geografiche di Azure Government. Specifichi l'area geografica in cui verranno archiviati i backup quando configuri il servizio.
 
-Puoi anche creare backup in Azure Blob nelle regioni di Azure China (21Vianet) (China East, China East 2, China East 3, China North, China North 2 e China North 3) quando il Console agent è distribuito in una regione di Azure China. Il Console agent utilizza automaticamente gli endpoint di Azure China in base alla sua regione e lo storage per il backup viene creato nella regione del Console agent.
+Puoi anche creare backup in Azure Blob nell'area Azure China (21Vianet) North 3 quando l'agente Console è distribuito nell'area China North 3. Le altre aree di Azure China non sono supportate. L'agente Console usa automaticamente gli endpoint di Azure China in base alla sua area e l'account di storage per il backup viene creato nell'area dell'agente Console.
 
 
 

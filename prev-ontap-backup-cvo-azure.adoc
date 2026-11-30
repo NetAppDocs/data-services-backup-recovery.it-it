@@ -36,7 +36,7 @@ Versioni ONTAP supportate:: È richiesto almeno ONTAP 9.8; si consiglia ONTAP 9.
 Regioni di Azure supportate:: NetApp Backup and Recovery è supportato in tutte le aree geografiche commerciali di Azure e nelle aree geografiche di Azure Government.
 +
 --
-NetApp Backup and Recovery è supportato anche nelle regioni Azure China (21Vianet) quando il Console agent viene distribuito in una regione Azure China (China East, China East 2, China East 3, China North, China North 2 o China North 3). Il Console agent utilizza automaticamente gli endpoint di gestione, accesso e Blob storage di Azure China in base alla propria regione. Un Console agent in un altro cloud Azure non può eseguire il backup in Azure China. Per informazioni dettagliate sui requisiti del Console agent in Azure China, vedi <<Prepara il tuo agente Console>>.
+NetApp Backup and Recovery è supportato anche nell'area Azure China (21Vianet) North 3 quando l'agente Console è distribuito nell'area China North 3. Altre aree di Azure China non sono supportate. L'agente Console utilizza automaticamente gli endpoint di gestione, accesso e Blob storage di Azure China in base alla sua area. Un agente Console in un altro cloud Azure non può eseguire il backup in Azure China. Per i dettagli sui requisiti dell'agente Console in Azure China, consulta <<Prepara il tuo agente Console>>.
 
 Per impostazione predefinita, NetApp Backup and Recovery fornisce al contenitore Blob la ridondanza locale (LRS) per ottimizzare i costi.  È possibile modificare questa impostazione in Ridondanza di zona (ZRS) dopo aver attivato NetApp Backup and Recovery se si desidera assicurarsi che i dati vengano replicati tra zone diverse.  Consultare le istruzioni Microsoft per https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration?tabs=portal["modificando il modo in cui viene replicato il tuo account di archiviazione"^] .
 
@@ -81,7 +81,7 @@ Se il tuo ambiente soddisfa questi requisiti, puoi selezionare `Entra ID` come t
 
 L'agente Console può essere installato in un'area di Azure con accesso a Internet completo o limitato (modalità "standard" o "limitata"). https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Per i dettagli, vedere le modalità di distribuzione NetApp Console"^] .
 
-Per eseguire il backup in Azure China, distribuisci l'agente Console in una regione di Azure China in modalità standard (la modalità con restrizioni non è supportata). Consenti il traffico HTTPS outbound (porta 443) dall'agente Console verso `*.chinacloudapi.cn`, inclusi `login.chinacloudapi.cn` e `management.chinacloudapi.cn`, oltre agli altri endpoint richiesti dall'agente Console.
+Per eseguire il backup in Azure China, distribuisci il Console agent nell'area geografica China North 3 in modalità standard (la modalità limitata non è supportata). Consenti HTTPS outbound (porta 443) dal Console agent a `*.chinacloudapi.cn`, inclusi `login.chinacloudapi.cn` e `management.chinacloudapi.cn`, oltre agli altri endpoint richiesti dal Console agent.
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Scopri di più sugli agenti della console"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["Distribuisci un agente Console in Azure in modalità standard (accesso completo a Internet)"^]
