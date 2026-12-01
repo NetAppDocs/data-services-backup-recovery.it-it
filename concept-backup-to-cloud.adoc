@@ -18,7 +18,7 @@ NetApp Backup and Recovery protegge i tuoi workload ONTAP con snapshot locali, r
 
 Un carico di lavoro è un raggruppamento logico di risorse all'interno di un sistema, gestito come un'unica unità per la protezione, la governance, il rilevamento e il ripristino. In Backup and Recovery, un carico di lavoro è l'unità che si protegge. Il suo significato dipende dall'origine dei dati: per Kubernetes un carico di lavoro è un'applicazione, per gli ambienti VM è una macchina virtuale e per gli ambienti database è un database.
 
-Il supporto per il backup e il ripristino è già integrato in tutti i sistemi ONTAP, quindi non sono necessari hardware o gateway multimediali aggiuntivi. Questo rende le operazioni di backup semplici ed economiche. NetApp Console semplifica l'implementazione di qualsiasi strategia di backup, incluse tutte le varianti di backup 3-2-1, senza la necessità di più gestori di risorse o personale specializzato.
+Il supporto per il backup e ripristino è già integrato in tutti i sistemi ONTAP, quindi non ti servono hardware aggiuntivo né media gateway. Il supporto integrato rende le operazioni di backup semplici e convenienti. NetApp Console semplifica l'implementazione di qualsiasi strategia di backup, incluso l'intero spettro delle varianti di backup 3-2-1, senza richiedere più gestori delle risorse o personale specializzato.
 
 
 
@@ -49,7 +49,7 @@ Utilizza NetApp Backup and Recovery per raggiungere i seguenti obiettivi:
 ** Proteggi le tue VM VMware e i tuoi datastore con NetApp Backup and Recovery.
 ** Esegui il backup dei carichi di lavoro VMware su provider di storage supportati.
 ** Ripristina i dati VMware dal cloud al vCenter locale.
-** È possibile ripristinare la macchina virtuale esattamente nella stessa posizione da cui è stato eseguito il backup oppure in una posizione alternativa.
+** Ripristina la VM nella stessa posizione in cui hai eseguito il backup oppure in una posizione alternativa.
 ** Utilizzare NetApp Backup and Recovery senza il SnapCenter Plug-in for VMware vSphere.
 ** Fare riferimento alink:br-use-vmware-protect-overview.html["Proteggi i carichi di lavoro VMware"] .
 
@@ -153,9 +153,9 @@ Per tutti i carichi di lavoro, una licenza di backup è richiesta solo per le op
 
 Puoi scegliere tra tre opzioni di licenza:
 
-* *Bring Your Own License (BYOL)*: acquista da NetApp una licenza a termine (1, 2 o 3 anni) e basata sulla capacità (in incrementi di 1 TiB).  Per attivare, immettere il numero di serie fornito nella NetApp Console .  La licenza copre tutti i sistemi sorgente della tua organizzazione.  Il rinnovo è necessario quando si raggiunge il termine o il limite di capienza.
+* *Porta la tua licenza (BYOL)*: Acquista una licenza a termine (uno, due o tre anni) e una basata sulla capacità (in incrementi di 1 TiB) da NetApp. Inserisci il numero di serie fornito in NetApp Console per attivarla. La licenza copre tutti i sistemi sorgente della tua organizzazione. Il rinnovo è necessario quando viene raggiunto il limite di durata o di capacità.
 * *Pay As You Go (PAYGO)*: Abbonati tramite il marketplace del tuo cloud provider e paga per ogni GiB di dati di cui esegui il backup, con fatturazione mensile. Non devi effettuare alcun pagamento anticipato. Hai a disposizione una prova gratuita di 30 giorni quando ti iscrivi per la prima volta. Per ulteriori informazioni, consulta https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-paygo-subscription["utilizzare un abbonamento NetApp Backup and Recovery PAYGO"].
-* *Contratto basato sulla durata*: disponibile tramite i marketplace AWS e Azure per periodi di 6 mesi o incrementi annuali. Sono disponibili due contratti annuali:
+* *Contratto a termine*: disponibile tramite i marketplace AWS e Azure con incrementi di sei mesi o annuali. Sono disponibili due tipi di contratto annuale:
 +
 ** *Cloud Backup*: esegue il backup dei dati Cloud Volumes ONTAP e ONTAP in locale.
 ** *CVO Professional*: Bundle Cloud Volumes ONTAP e NetApp Backup and Recovery, con backup illimitati per i volumi Cloud Volumes ONTAP (la capacità di backup non viene conteggiata nella licenza).
@@ -207,7 +207,7 @@ NetApp Backup and Recovery protegge i seguenti tipi di carichi di lavoro:
 * Google Cloud Storage (solo volumi ONTAP e carichi di lavoro Kubernetes)
 * StorageGRID
 * ONTAP S3
-* Archiviazione compatibile con S3 (solo per carichi di lavoro ONTAP Volumes)
+* Storage compatibile con S3 (solo per i carichi di lavoro ONTAP Volumes)
 
 
 
@@ -229,7 +229,7 @@ NOTE: È supportato anche lo storage primario verso l'archiviazione di oggetti, 
 [[where-backups-reside-in-object-store-locations]]
 === Dove risiedono i backup nelle posizioni dell'archivio oggetti
 
-Le copie di backup vengono memorizzate in un archivio di oggetti che la NetApp Console crea nel tuo account cloud. C'è un archivio di oggetti per cluster o sistema e la Console assegna all'archivio di oggetti il nome seguente: `netapp-backup-clusteruuid`. Non eliminare questo archivio di oggetti.
+Le copie di backup sono memorizzate in un archivio di oggetti che la NetApp Console crea nel tuo account cloud. La Console assegna all'archivio di oggetti il seguente nome: `netapp-backup-clusteruuid`. Non eliminare questo archivio di oggetti.
 
 * In AWS, la NetApp Console consente di https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html["Funzionalità di blocco dell'accesso pubblico di Amazon S3"^] sul bucket S3.
 * In Azure, NetApp Console utilizza un gruppo di risorse nuovo o esistente con un account di storage per il Blob container. La Console https://docs.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent["blocca l'accesso pubblico ai dati del tuo blob"] per impostazione predefinita.

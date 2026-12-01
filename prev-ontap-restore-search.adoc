@@ -95,7 +95,7 @@ I riferimenti a "sistemi ONTAP on-premises" includono i sistemi FAS, AFF e ONTAP
 [[search-restore-prerequisites]]
 == Prerequisiti per la ricerca e il ripristino
 
-Prima di abilitare Ricerca e ripristino, assicurati che il tuo ambiente soddisfi questi requisiti:
+Prima di abilitare Search & Restore, verifica che il tuo ambiente soddisfi i seguenti requisiti:
 
 * Requisiti del cluster:
 +
@@ -105,6 +105,7 @@ Prima di abilitare Ricerca e ripristino, assicurati che il tuo ambiente soddisfi
 
 
 * NetApp consiglia di montare un volume separato sull'agente Console per aumentare la resilienza di Search & Restore. Per le istruzioni, fare riferimento a<<mount-volume-steps,montare il volume per reindicizzare il catalogo>> .
+* Nella distribuzione locale di NetApp Console, devi fornire un volume NFS ONTAP per archiviare il Catalogo indicizzato. Per requisiti e passaggi, fai riferimento a <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Abilitare il catalogo indicizzato nella distribuzione locale di NetApp Console>>.
 
 
 
@@ -144,7 +145,7 @@ Se utilizzavi già NetApp Backup and Recovery con un agente Console configurato 
 
 * Requisiti StorageGRID e ONTAP S3:
 +
-A seconda della configurazione, la funzione Ricerca e ripristino può essere implementata in due modi:
+A seconda della configurazione, Search & Restore viene implementato in due modi:
 
 +
 ** Se nel tuo account non sono presenti credenziali del provider cloud, le informazioni del catalogo indicizzato vengono archiviate nell'agente della console.
@@ -201,15 +202,18 @@ NetApp Backup and Recovery non fornisce un bucket separato quando si utilizza il
 
 Il catalogo indicizzato supporta quanto segue:
 
-* Efficienza di ricerca globale in meno di 3 minuti
+* Efficienza della ricerca globale in meno di tre minuti
 * Fino a 5 miliardi di file
 * Fino a 5000 volumi per cluster
 * Fino a 100.000 snapshot per volume
-* Il tempo massimo per l'indicizzazione di base è inferiore a 7 giorni.  Il tempo effettivo varierà a seconda dell'ambiente.
+* Il tempo massimo per l'indicizzazione di base è inferiore a sette giorni. Il tempo effettivo può variare a seconda dell'ambiente.
 
 
 .Procedura per abilitare l'indicizzazione di un sistema:
 Se l'indicizzazione è già stata abilitata per il sistema, passare alla sezione successiva per ripristinare i dati.
+
+
+NOTE: Questi passaggi si applicano a NetApp Console con un agente Console. Nella distribuzione locale di NetApp Console, consulta <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Abilita il catalogo indicizzato nella distribuzione locale di NetApp Console>>.
 
 Innanzitutto, monta un volume separato per contenere i file di catalogo. Questo aiuta a prevenire la perdita di dati se i file di catalogo degli snapshot diventano troppo grandi. Non è necessario farlo su ogni cluster; puoi montare un volume qualsiasi da qualsiasi cluster del tuo ambiente. Se non lo fai, l'indicizzazione potrebbe non funzionare correttamente.
 
@@ -258,7 +262,105 @@ mount 10.192.24.17:/CATALOG_SCALE_234 /opt/application/netapp/cbs
 .Risultato
 Dopo che tutti i servizi sono stati forniti e il catalogo indicizzato è stato attivato, il sistema viene visualizzato come "Attivo".
 
-A seconda delle dimensioni dei volumi nel sistema e del numero di file di backup in tutte e 3 le posizioni di backup, il processo di indicizzazione iniziale potrebbe richiedere fino a un'ora.  Successivamente viene aggiornato in modo trasparente ogni ora con modifiche incrementali per rimanere sempre aggiornato.
+A seconda delle dimensioni dei volumi nel sistema e del numero di file di backup in tutte e tre le posizioni di backup, il processo di indicizzazione iniziale potrebbe richiedere fino a un'ora. Successivamente, si aggiorna automaticamente ogni ora con modifiche incrementali per rimanere sempre aggiornato.
+
+
+
+[[enable-the-indexed-catalog-in-netapp-console-local-deployment]]
+== Abilita il catalogo indicizzato nella distribuzione locale di NetApp Console
+
+Nella distribuzione locale di NetApp Console, il catalogo indicizzato viene memorizzato in un volume NFS ONTAP che fornisci. Non puoi memorizzare il catalogo sul disco locale del cluster della distribuzione locale di NetApp Console. La fornitura del volume è un'operazione da eseguire una sola volta ed è necessaria perché l'indicizzazione funzioni.
+
+Quando abiliti l'indicizzazione per il primo sistema, Backup and Recovery ti chiede di selezionare un cluster ONTAP, una storage VM, un volume e una LIF dati NFS. NetApp Console local deployment monta quel volume tramite NFS e vi memorizza il catalogo. Tutti i sistemi con l'indicizzazione abilitata condividono lo stesso volume.
+
+.Requisiti di volume
+* Seleziona un nuovo volume vuoto e utilizzalo esclusivamente per il catalogo indicizzato. Non selezionare un volume che contenga già altri file. Il montaggio o lo smontaggio di tale volume non andrà a buon fine dopo circa 30 minuti. In caso di errore, riprova.
+* Il volume deve essere online e in lettura/scrittura, avere un percorso di giunzione e almeno 20 GB di spazio utilizzabile. La riserva snapshot non viene conteggiata ai fini dei 20 GB. Il volume non può essere il volume root della VM di storage.
+* La VM di storage deve disporre di una LIF dati NFS attiva e raggiungibile dal cluster di distribuzione locale NetApp Console.
+* Il volume deve consentire l'accesso NFS dal cluster di implementazione locale di NetApp Console. Sono supportate le versioni NFS 4.0, 4.1 e 4.2.
+* Si stima che 100 GB possano contenere circa 1 miliardo di file indicizzati. Le impostazioni di indicizzazione ti avvisano quando il volume è utilizzato all'80%. Per aggiungere spazio, espandi il volume in ONTAP.
+
+
+.Impostazioni del volume consigliate in ONTAP
+Crea il volume in ONTAP System Manager (*Storage > Volumes > Add*) con queste impostazioni:
+
+[cols="30,70"]
+|===
+| Impostazione | Valore 
+
+
+| Dimensione | Almeno 25 GB, in modo che 20 GB rimangano utilizzabili dopo la riserva per gli snapshot. In alternativa, imposta la riserva per gli snapshot su 0. 
+
+
+| Tipo | Lettura/scrittura 
+
+
+| Garanzia di spazio | Nessuno (thin provisioned) 
+
+
+| Lingua | `c.utf_8` 
+
+
+| percorso di giunzione | Ad esempio, `/<volume_name>` 
+
+
+| Stile di sicurezza | UNIX 
+
+
+| Autorizzazioni UNIX | 755 
+
+
+| utente e gruppo UNIX | 10001 
+
+
+| Policy di esportazione | Una regola per gli indirizzi IP del nodo di distribuzione locale di NetApp Console o per la relativa sottorete, con protocollo NFS e  `sys` per l'accesso in sola lettura, lettura/scrittura e superutente. Assegna la policy al volume. 
+
+
+| Policy di esportazione del volume root | La policy di esportazione del volume root della storage VM deve consentire agli stessi client l'accesso in lettura. 
+|===
+
+TIP: Per trovare gli indirizzi IP dei nodi, esegui `kubectl get nodes -o wide` e usa la `INTERNAL-IP` colonna.
+
+.Passi
+. Eseguire una delle seguenti operazioni:
++
+** Se non è stato indicizzato alcun sistema, nella Dashboard di ripristino in _Cerca e ripristina_, seleziona *Abilita indicizzazione per i sistemi*.
+** Se almeno un sistema è già stato indicizzato, in Restore Dashboard, in _Search & Restore_, seleziona *Indexing settings*.
+
+
+. Quando richiesto, seleziona ONTAP cluster, la VM di storage, il volume e la LIF dati NFS per il catalogo indicizzato.
+. Seleziona *Abilita indicizzazione* per il sistema.
+
+
+.Risultato
+NetApp Console local deployment monta il volume, operazione che richiede da sette a nove minuti. Dopo l'attivazione del Catalogo indicizzato, il sistema viene visualizzato come "Active".
+
+.Cose da sapere
+* Il montaggio di un volume non copia né migra i file. I dati del catalogo esistenti non vengono spostati sul volume e non vengono spostati da un volume all'altro. Per mantenere un catalogo esistente, copia i file sul volume prima di abilitare l'indicizzazione. I file copiati devono essere di proprietà dell'utente con ID 10001, l'utente non root che esegue il catalogo.
+* Se aumenti la dimensione del volume in ONTAP, Backup and Recovery non mostra la nuova dimensione finché non smonti e rimonti il volume. Il volume persistente non aumenta automaticamente quando aumenta il volume ONTAP.
+* Puoi smontare il volume in un secondo momento. Lo smontaggio disattiva l'indicizzazione per tutti i sistemi. L'ONTAP volume e i relativi dati non vengono eliminati.
+
+
+
+CAUTION: Non disabilitare l'indicizzazione. La disattivazione dell'indicizzazione potrebbe danneggiare i file del catalogo.
+
+
+
+[[unmount-the-catalog-volume]]
+=== Smonta il volume del catalogo
+
+Se devi smettere di usare il volume del catalogo, puoi smontarlo.
+
+.Passi
+. Nella dashboard di ripristino, alla voce _Cerca e ripristina_, seleziona *Impostazioni di indicizzazione*.
+. In *Archiviazione del catalogo di indicizzazione*, seleziona *Smonta volume del catalogo*.
+. Digita  `YES` per confermare.
+
+
+.Risultato
+Lo smontaggio richiede circa da tre a cinque minuti. L'indicizzazione è disattivata per tutti i sistemi e il catalogo non usa più il volume. Non viene copiato di nuovo nulla dal volume e il volume ONTAP e i relativi dati non vengono eliminati. Per usare di nuovo l'indicizzazione, seleziona *Enable indexing* e seleziona un volume.
+
+Non puoi smontare il volume mentre è in corso il montaggio di un volume, mentre viene abilitata l'indicizzazione o mentre è in esecuzione una nuova indicizzazione.
 
 
 

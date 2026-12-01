@@ -91,7 +91,6 @@ Consultare  https://docs.netapp.com/us-en/console-setup-admin/reference-iam-back
 Per prepararti a usare NetApp Backup and Recovery sulla distribuzione locale di NetApp Console, devi:
 
 * Completa la configurazione iniziale di distribuzione locale della NetApp Console
-* Iscriviti per partecipare all'anteprima
 * Aggiungere almeno un sistema storage
 * Abilita Backup and Recovery
 * Concedi l'accesso alle risorse agli utenti
@@ -111,17 +110,12 @@ https://docs.netapp.com/us-en/console-local/task-quick-start-console-setup.html[
 
 
 
-==== Iscriviti all'anteprima di NetApp Backup and Recovery
-
-Iscriviti all'anteprima di NetApp Backup and Recovery sulla distribuzione locale di NetApp Console:
-
-https://forms.cloud.microsoft/pages/responsepage.aspx?id=oBEJS5uSFUeUS8A3RRZbOmNJwiQYiM5EhCH6-tDLH1hUMzBMVUY4Vk5DNDlRRzlKV1dORUlKQkUwNS4u&route=shorturl["Compila il modulo di iscrizione preliminare"^]
-
-
-
 ==== Aggiungi un sistema storage
 
 Prima di poter proteggere i carichi di lavoro in NetApp Backup and Recovery, è necessario aggiungere un sistema storage ONTAP alla NetApp Console.
+
+
+NOTE: NetApp Console in distribuzione locale supporta solo i sistemi ONTAP on-premises (FAS, AFF e ONTAP Select). I sistemi Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP e Google Cloud NetApp Volumes non sono supportati.
 
 https://docs.netapp.com/us-en/console-local/task-add-systems.html["Aggiungi spazio di archiviazione nella distribuzione locale di NetApp Console"^]
 
@@ -149,6 +143,9 @@ Consultare  https://docs.netapp.com/us-en/console-setup-admin/reference-iam-back
 == Requisiti per i backup su storage a oggetti
 
 Per utilizzare lo storage a oggetti come destinazione di backup, hai bisogno di un account con AWS S3, Google Cloud Storage, Azure Blob storage, StorageGRID o ONTAP e delle autorizzazioni di accesso appropriate configurate.
+
+
+NOTE: La distribuzione locale di NetApp Console non supporta Google Cloud Storage come destinazione di backup.
 
 
 
@@ -215,7 +212,7 @@ Le versioni 2012 e successive sono supportate per VMware Virtual Machine File Sy
 Per importare i tuoi dati esistenti da SnapCenter in NetApp Backup and Recovery è necessaria la versione 5.0 o successiva di SnapCenter Server.
 
 
-NOTE: Se hai già SnapCenter, verifica innanzitutto di aver soddisfatto i prerequisiti prima di importare da SnapCenter.  Vederelink:concept-start-prereq-snapcenter-import.html["Prerequisiti per l'importazione di risorse da SnapCenter"] .
+NOTE: Se hai già SnapCenter, verifica di soddisfare i prerequisiti prima di importare da SnapCenter. Vedi link:concept-start-prereq-snapcenter-import.html["Prerequisiti per l'importazione di risorse da SnapCenter"].
 
 
 

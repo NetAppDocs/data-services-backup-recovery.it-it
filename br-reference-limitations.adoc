@@ -55,8 +55,7 @@ I volumi FlexVol non presentano tale limitazione: puoi selezionare tutti i volum
 [[backup-to-object-limitations-for-ontap-volumes]]
 == Limitazioni del backup su oggetto per i volumi ONTAP
 
-* Nella versione di anteprima di Backup and Recovery per la distribuzione locale di NetApp Console, i backup su storage a oggetti sono supportati solo per le destinazioni ONTAP S3 e StorageGRID. L'archiviazione dei backup non è supportata in questa versione di anteprima.
-* Durante il backup dei dati, NetApp Backup and Recovery non mantiene NetApp Volume Encryption (NVE). I dati crittografati sul volume NVE vengono decrittografati durante il trasferimento alla destinazione e la crittografia non viene mantenuta.
+* Durante il backup dei dati, NetApp Backup and Recovery non mantiene NetApp Volume Encryption (NVE). Ciò significa che i dati crittografati sul volume NVE verranno decrittografati durante il trasferimento alla destinazione e la crittografia non verrà mantenuta.
 +
 Per una spiegazione su questi tipi di crittografia, fare riferimento ahttps://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["Panoramica sulla configurazione della crittografia del volume NetApp"^] .
 
@@ -88,6 +87,20 @@ Per una spiegazione su questi tipi di crittografia, fare riferimento ahttps://do
 * Le configurazioni SM-BC non sono supportate.
 * ONTAP non supporta il fan-out delle relazioni SnapMirror da un singolo volume a più archivi di oggetti; pertanto, questa configurazione non è supportata da NetApp Backup and Recovery.
 * La modalità WORM/Compliance su un archivio di oggetti è supportata su Amazon S3, Google Cloud Platform (GCP), Azure e StorageGRID in questo momento. Questa è nota come funzionalità DataLock e deve essere gestita utilizzando le impostazioni di NetApp Backup and Recovery, non tramite l'interfaccia del cloud provider.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+=== Limitazioni dello storage a oggetti nella distribuzione locale di NetApp Console
+
+Nella distribuzione locale di NetApp Console, puoi eseguire il backup dei carichi di lavoro in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 e storage a oggetti compatibile con S3. Si applicano le seguenti limitazioni dello storage a oggetti:
+
+* Google Cloud Storage non è supportato come destinazione di backup.
+* Lo storage a oggetti compatibile con S3 è supportato solo per ONTAP Volumes e i carichi di lavoro Kubernetes.
+* DataLock e l'archiviazione non sono supportati per i backup nello storage a oggetti compatibile con S3.
+* Per lo storage a oggetti compatibile con S3, Backup e ripristino crea il bucket. Non puoi utilizzare un bucket esistente né impostare opzioni di crittografia a livello di bucket.
+* Le configurazioni MetroCluster non sono supportate con storage a oggetti compatibile con S3.
 
 
 

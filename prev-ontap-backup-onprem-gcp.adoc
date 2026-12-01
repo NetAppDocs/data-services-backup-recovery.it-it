@@ -17,10 +17,10 @@ summary: 'Esegui il backup dei dati dei volumi ONTAP on-premises su Google Cloud
 Esegui il backup dei dati dei volumi dai tuoi sistemi ONTAP on-premises su Google Cloud Storage e su un sistema secondario utilizzando NetApp Backup and Recovery. Prepara il tuo ambiente, quindi attiva i backup.
 
 
+NOTE: La distribuzione locale di NetApp Console non supporta Google Cloud Storage come destinazione di backup. I passaggi in questa pagina si applicano solo a NetApp Console.
+
+
 NOTE: I "sistemi ONTAP on-premises" includono i sistemi FAS, AFF e ONTAP Select .
-
-
-NOTE: Per passare da e verso i carichi di lavoro NetApp Backup and Recovery , fare riferimento alink:br-start-switch-ui.html["Passa a diversi carichi di lavoro NetApp Backup and Recovery"] .
 
 
 
@@ -88,7 +88,7 @@ Segui le istruzioni di Google per impostare queste opzioni di accesso privato.  
 [[verify-or-add-permissions-to-the-console-agent]]
 === Verificare o aggiungere autorizzazioni all'agente della console
 
-Per utilizzare la funzionalità "Cerca e ripristina" NetApp Backup and Recovery , è necessario disporre di autorizzazioni specifiche nel ruolo per l'agente della console, in modo che possa accedere al servizio Google Cloud BigQuery.  Esaminare le autorizzazioni riportate di seguito e seguire i passaggi se è necessario modificare la policy.
+Per utilizzare la funzionalità "Search & Restore" di NetApp Backup and Recovery, ti servono autorizzazioni specifiche nel ruolo per l'agente Console, in modo che possa accedere al servizio Google Cloud BigQuery. Esamina le autorizzazioni riportate di seguito e segui i passaggi indicati se devi modificare la policy.
 
 .Passi
 . Nel https://console.cloud.google.com["Google Cloud Console"^] , vai alla pagina *Ruoli*.
@@ -124,7 +124,7 @@ bigquery.tables.create
 ** Per la licenza BYOL NetApp Backup and Recovery , avrai bisogno del numero di serie di NetApp che ti consentirà di utilizzare il servizio per la durata e la capacità della licenza. link:br-start-licensing.html["Scopri come gestire le tue licenze BYOL"] .
 
 
-* È necessario disporre di un abbonamento Google per lo spazio di archiviazione degli oggetti in cui verranno salvati i backup.
+* Ti serve un abbonamento a Google per lo spazio di storage a oggetti in cui si troveranno i tuoi backup.
 
 
 *Regioni supportate*
@@ -188,7 +188,7 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 * Per un'architettura di backup a cascata, configurare le seguenti impostazioni sul sistema _secondario_.
 
 
-Sono necessari i seguenti requisiti di rete del cluster ONTAP :
+Il cluster ONTAP deve soddisfare i seguenti requisiti di rete:
 
 * Il cluster ONTAP avvia una connessione HTTPS sulla porta 443 dal LIF intercluster a Google Cloud Storage per le operazioni di backup e ripristino.
 +
@@ -197,7 +197,7 @@ ONTAP legge e scrive dati da e verso storage a oggetti. Lo storage a oggetti non
 * ONTAP richiede una connessione in ingresso dall'agente della console al LIF di gestione del cluster.  L'agente della console può risiedere in una VPC di Google Cloud Platform.
 * È necessario un LIF intercluster su ciascun nodo ONTAP che ospita i volumi di cui si desidera eseguire il backup.  Il LIF deve essere associato allo _IPspace_ che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Scopri di più su IPspaces"^] .
 +
-Quando si configura NetApp Backup and Recovery, viene richiesto di specificare lo spazio IP da utilizzare.  Dovresti scegliere lo spazio IP a cui è associato ciascun LIF.  Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.
+Quando configuri NetApp Backup and Recovery, ti viene richiesto quale IPspace utilizzare. Scegli l'IPspace a cui è associato ciascun LIF. Potrebbe essere l'IPspace "Default" o un IPspace personalizzato che hai creato.
 
 * Le LIF intercluster dei nodi possono accedere all'archivio di oggetti.
 * I server DNS sono stati configurati per la VM di archiviazione in cui si trovano i volumi.  Scopri come https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["configurare i servizi DNS per l'SVM"^] .

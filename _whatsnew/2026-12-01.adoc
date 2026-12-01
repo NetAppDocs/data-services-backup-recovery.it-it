@@ -1,0 +1,36 @@
+= Supporto per la release GA della distribuzione locale di NetApp Console
+:allow-uri-read: 
+
+
+
+
+[[netapp-console-local-deployment-ga-release-support]]
+=== Supporto per la release GA della distribuzione locale di NetApp Console
+
+In questa versione, NetApp Backup and Recovery supporta ora la release GA della distribuzione locale di NetApp Console per tutti i carichi di lavoro. La distribuzione locale di NetApp Console è una distribuzione standalone di NetApp Console che puoi installare sulla tua infrastruttura. La release GA introduce le seguenti nuove funzionalità:
+
+* *Amazon S3 come destinazione di backup*: ora puoi eseguire il backup dei volumi ONTAP on-premises, inclusi i volumi FlexGroup, su Amazon S3 e ripristinarli da tali backup. Puoi creare un nuovo bucket o usarne uno esistente e utilizzare DataLock per proteggere i backup da eliminazione e modifica.
+* *Azure Blob storage come destinazione di backup*: ora puoi eseguire il backup dei volumi ONTAP on-premises, inclusi i volumi FlexGroup, in Azure Blob storage e ripristinarli da tali backup. Puoi creare un nuovo account di archiviazione o usarne uno esistente.
+* *Storage a oggetti compatibile con S3 come destinazione di backup*: ora puoi eseguire il backup dei volumi ONTAP on-premise nello storage a oggetti compatibile con S3 di terze parti, come Wasabi o MinIO, oltre che in StorageGRID e ONTAP S3. DataLock, l'archiviazione e le configurazioni MetroCluster non sono supportate con lo storage a oggetti compatibile con S3.
+* *Archiviazione di StorageGRID su AWS o Azure*: ora puoi archiviare i backup di StorageGRID meno recenti in Amazon S3 (S3 Glacier o S3 Glacier Deep Archive) o in Azure Blob storage per una conservazione a lungo termine a costi inferiori.
+* *Supporto per AWS PrivateLink*: Ora puoi inviare il traffico di backup ad Amazon S3 tramite un endpoint di interfaccia S3 privato nella tua VPC anziché tramite l'endpoint S3 pubblico.
+* *Supporto per Azure Private Link*: NetApp Backup and Recovery può ora creare un endpoint privato di Azure per l'account di archiviazione in una subnet che scegli tu, in modo che il traffico di backup rimanga sulla tua rete privata.
+* *Supporto proxy*: NetApp Backup and Recovery ora può inviare il traffico cloud attraverso il proxy configurato nella distribuzione locale di NetApp Console. Sono supportati i proxy espliciti con o senza login e i proxy espliciti che ispezionano il traffico TLS utilizzando il tuo certificato CA. I proxy trasparenti non sono supportati.
+* *Catalogo dell'indice su un volume NFS ONTAP*: Ora puoi archiviare il catalogo dell'indice utilizzato da ONTAP Volumes Search & Restore su un volume NFS ONTAP che selezioni, anziché nello storage locale del cluster di distribuzione locale di NetApp Console.
+
+
+Google Cloud Storage non è supportato come destinazione di backup nella distribuzione locale di NetApp Console.
+
+Per i dettagli sulla distribuzione locale di NetApp Console, consulta  https://docs.netapp.com/us-en/console-local/["NetApp Console documentazione per la distribuzione locale"^].
+
+
+
+[[kubernetes-workloads-enhancement]]
+=== Miglioramento dei carichi di lavoro Kubernetes
+
+In questa versione, NetApp Backup and Recovery introduce il seguente miglioramento per i carichi di lavoro Kubernetes:
+
+* *Supporto GA per le risorse air-gapped*: se esegui NetApp Backup and Recovery in una distribuzione locale di NetApp Console, puoi individuare, proteggere e ripristinare le risorse Kubernetes air-gapped. Questa funzionalità non è più in anteprima ed è ora generalmente disponibile per questa versione.
+
+
+Per dettagli sulla protezione dei carichi di lavoro Kubernetes, fare riferimento a https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["Scopri come proteggere i carichi di lavoro Kubernetes con NetApp Backup and Recovery"^].

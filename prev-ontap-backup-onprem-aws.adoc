@@ -48,6 +48,33 @@ NOTE: Se usi un endpoint VPC privato per il backup o il ripristino dei dati, que
 
 
 
+[[requirements-for-netapp-console-local-deployment]]
+== Requisiti per la distribuzione locale di NetApp Console
+
+La distribuzione locale di NetApp Console non utilizza un agente Console. Se utilizzi Backup and Recovery nella distribuzione locale di NetApp Console, salta le sezioni relative all'agente Console in questa pagina e soddisfa invece i seguenti requisiti.
+
+* *Credenziali*: Aggiungi le credenziali del tuo account AWS (ID chiave di accesso e chiave di accesso segreta) nella distribuzione locale di NetApp Console. backup e ripristino le utilizza per creare e configurare i bucket e per leggere i backup durante l'esplorazione e il ripristino.
+* *Autorizzazioni*: l'utente AWS deve disporre delle autorizzazioni necessarie per eseguire le seguenti operazioni:
++
+** Creazione e configurazione di bucket S3: etichettatura, crittografia, blocco degli oggetti, regole del ciclo di vita, policy del bucket, controlli di proprietà e blocco dell'accesso pubblico
+** Elenca, leggi ed elimina gli oggetti nel bucket di backup
+** Descrivi le chiavi KMS, se utilizzi una tua chiave di crittografia
+** Descrivi gli endpoint VPC, i VPC e le regioni (EC2), se utilizzi AWS PrivateLink
+** Leggi le metriche delle dimensioni del bucket (CloudWatch)
+
+
+* *Rete*:
++
+** Le LIF intercluster di ONTAP richiedono l'accesso HTTPS (porta 443) all'endpoint S3 o all'endpoint VPC se usi AWS PrivateLink.
+** Il cluster di distribuzione locale di NetApp Console necessita dell'accesso HTTPS ai seguenti endpoint AWS, direttamente o tramite il tuo proxy: `s3.<region>.amazonaws.com`, `*.s3.<region>.amazonaws.com`, `ec2.<region>.amazonaws.com`, `kms.<region>.amazonaws.com`, e `monitoring.<region>.amazonaws.com`.
+
+
+* *Proxy*: Se hai configurato un proxy nella distribuzione locale di NetApp Console, Backup and Recovery invia le sue richieste ad AWS tramite il proxy. I trasferimenti dei dati di backup e ripristino da ONTAP a S3 non usano mai il proxy, quindi assicurati che la rete ONTAP possa raggiungere Amazon S3. Il traffico verso S3 tramite un endpoint VPC non usa il proxy. Altre richieste AWS, come la ricerca dell'endpoint VPC e le richieste KMS, usano comunque il proxy.
+* *AWS PrivateLink*: Consulta <<Configura il tuo sistema per una connessione privata utilizzando un'interfaccia endpoint VPC>> per i requisiti.
+
+
+
+
 [[prepare-your-console-agent]]
 == Prepara il tuo agente Console
 
@@ -170,7 +197,7 @@ Sono necessari i seguenti requisiti di rete del cluster ONTAP :
 * Il cluster richiede una connessione HTTPS in ingresso dall'agente della console al LIF di gestione del cluster.
 * È necessario un LIF intercluster su ciascun nodo ONTAP che ospita i volumi di cui si desidera eseguire il backup.  Questi LIF intercluster devono essere in grado di accedere all'archivio oggetti.
 +
-Il cluster avvia una connessione HTTPS in uscita tramite la porta 443 dai LIF intercluster allo storage Amazon S3 per le operazioni di backup e ripristino.  ONTAP legge e scrive dati da e verso l'archiviazione di oggetti: l'archiviazione di oggetti non si avvia mai, si limita a rispondere.
+Il cluster avvia una connessione HTTPS outbound sulla porta 443 dalle LIF intercluster allo storage Amazon S3 per le operazioni di backup e ripristino. ONTAP legge e scrive dati da e verso lo storage a oggetti: lo storage a oggetti non avvia mai una connessione e si limita solo a rispondere.
 
 * I LIF intercluster devono essere associati allo _IPspace_ che ONTAP deve utilizzare per connettersi all'archiviazione degli oggetti. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Scopri di più su IPspaces"^] .
 +
@@ -367,6 +394,20 @@ Se si desidera utilizzare una connessione Internet pubblica standard, tutte le a
 
 Se desideri una connessione più sicura via Internet dal tuo data center on-premises alla VPC, nella procedura guidata di attivazione del backup puoi selezionare una connessione AWS PrivateLink. È necessaria se intendi utilizzare una VPN o AWS Direct Connect per connettere il tuo sistema on-premises tramite un'interfaccia VPC Endpoint che utilizza un indirizzo IP privato.
 
+[NOTE]
+====
+Nella distribuzione locale di NetApp Console, Backup and Recovery cerca il nome DNS dell'endpoint VPC selezionato nella procedura guidata di attivazione e configura ONTAP per inviare i dati di backup a tale endpoint. Le operazioni sui bucket dalla distribuzione locale di NetApp Console utilizzano lo stesso endpoint. Si applicano i seguenti requisiti:
+
+* L'endpoint è un endpoint di *interfaccia* S3 nella regione del bucket ed è nello stato disponibile.
+* Esiste una connettività di rete privata dal tuo data center alla VPC, ad esempio una VPN Site-to-Site o AWS Direct Connect. Sia le LIF intercluster di ONTAP sia il cluster di implementazione locale di NetApp Console necessitano di questa connettività.
+* Il gruppo di sicurezza dell'endpoint consente il traffico HTTPS in entrata (porta 443) da tali reti.
+* I server DNS utilizzati da ONTAP e dalla distribuzione locale di NetApp Console risolvono il nome dell'endpoint (`*.vpce.amazonaws.com`) negli indirizzi IP privati dell'endpoint. Non sovrascrivere il nome con voci nel file host.
+* I certificati CA per l'endpoint Amazon S3 sono installati sul cluster ONTAP, quindi ONTAP si connette all'endpoint tramite HTTPS.
+
+
+Nella procedura guidata di attivazione, seleziona l'IPspace delle LIF intercluster, abilita *Configurazione endpoint privato* e seleziona l'endpoint VPC. Salta il passaggio relativo al gruppo di sicurezza dell'agente di Console.
+
+====
 .Passi
 . Crea una configurazione dell'endpoint dell'interfaccia utilizzando la console Amazon VPC o la riga di comando. https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html["Fare riferimento ai dettagli sull'utilizzo di AWS PrivateLink per Amazon S3"^] .
 . Modificare la configurazione del gruppo di sicurezza associato all'agente Console.  Devi modificare la policy in "Personalizzata" (da "Accesso completo") e devi<<Imposta le autorizzazioni S3,aggiungere le autorizzazioni S3 dalla policy di backup>> come mostrato in precedenza.
@@ -374,7 +415,7 @@ Se desideri una connessione più sicura via Internet dal tuo data center on-prem
 Se utilizzi la porta 80 (HTTP) per la comunicazione con l'endpoint privato, non devi fare altro. Ora puoi abilitare NetApp Backup and Recovery sul cluster.
 
 +
-Se si utilizza la porta 443 (HTTPS) per la comunicazione con l'endpoint privato, è necessario copiare il certificato dall'endpoint VPC S3 e aggiungerlo al cluster ONTAP , come mostrato nei 4 passaggi successivi.
+Se utilizzi la porta 443 (HTTPS) per la comunicazione con l'endpoint privato, devi copiare il certificato dall'endpoint VPC S3 e aggiungerlo al cluster ONTAP, come illustrato nei quattro passaggi successivi.
 
 . Ottieni il nome DNS dell'endpoint dalla console AWS.
 . Ottieni il certificato dall'endpoint VPC S3.  Lo fai tramite https://docs.netapp.com/us-en/console-setup-admin/task-maintain-connectors.html#connect-to-the-linux-vm["accesso alla VM che ospita l'agente della console"^] ed eseguendo il seguente comando.  Quando si immette il nome DNS dell'endpoint, aggiungere "bucket" all'inizio, sostituendo "*":

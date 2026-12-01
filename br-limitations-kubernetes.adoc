@@ -18,10 +18,17 @@ Esamina le limitazioni attuali e le soluzioni alternative per i carichi di lavor
 
 
 
-[[limitation-in-the-backup-and-recovery-preview-for-netapp-console-local-deployment]]
-== Limitazione nell'anteprima di Backup e ripristino per la distribuzione locale di NetApp Console
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitazioni dello storage a oggetti nella distribuzione locale di NetApp Console
 
-Nella versione di anteprima di Backup and Recovery per la distribuzione locale di NetApp Console, i backup su storage a oggetti sono supportati solo per le destinazioni ONTAP S3 e StorageGRID. L'archiviazione dei backup non è supportata in questa versione di anteprima.
+Nella distribuzione locale di NetApp Console, puoi eseguire il backup dei carichi di lavoro in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 e storage a oggetti compatibile con S3. Si applicano le seguenti limitazioni dello storage a oggetti:
+
+* Google Cloud Storage non è supportato come destinazione di backup.
+* Lo storage a oggetti compatibile con S3 è supportato solo per ONTAP Volumes e i carichi di lavoro Kubernetes.
+* DataLock e l'archiviazione non sono supportati per i backup nello storage a oggetti compatibile con S3.
+* Per lo storage a oggetti compatibile con S3, Backup e ripristino crea il bucket. Non puoi utilizzare un bucket esistente né impostare opzioni di crittografia a livello di bucket.
+* Le configurazioni MetroCluster non sono supportate con storage a oggetti compatibile con S3.
+
 
 
 

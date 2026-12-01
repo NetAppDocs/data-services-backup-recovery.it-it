@@ -16,16 +16,15 @@ summary: Esamina le azioni non supportate, le configurazioni non supportate e le
 [role="lead"]
 Esamina le limitazioni attuali per i carichi di lavoro KVM in NetApp Backup e ripristino.
 
-Le seguenti azioni e configurazioni non supportate si applicano ai carichi di lavoro KVM in NetApp Backup e ripristino:
+Queste azioni e configurazioni non supportate si applicano ai carichi di lavoro KVM in NetApp Backup and Recovery.
 
 
 
 [[unsupported-actions]]
 == Azioni non supportate
 
-Le seguenti azioni non sono supportate:
+Queste azioni non sono supportate:
 
-* Nella versione di anteprima di Backup and Recovery per la distribuzione locale di NetApp Console, i backup su storage a oggetti sono supportati solo per le destinazioni ONTAP S3 e StorageGRID. L'archiviazione dei backup non è supportata in questa versione di anteprima.
 * Clona, monta o smonta le VM
 * Proteggere le VM archiviate su SAN
 * Proteggere le applicazioni
@@ -44,6 +43,21 @@ Le seguenti configurazioni non sono supportate:
 * Dischi distribuiti su più punti di montaggio o condivisioni NFS
 * Formato disco RAW
 * Tipi di pool di archiviazione diversi da NetFS (è supportato solo NetFS)
+* storage a oggetti compatibile S3
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitazioni dello storage a oggetti nella distribuzione locale di NetApp Console
+
+Nella distribuzione locale di NetApp Console, puoi eseguire il backup dei carichi di lavoro in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 e storage a oggetti compatibile con S3. Si applicano le seguenti limitazioni dello storage a oggetti:
+
+* Google Cloud Storage non è supportato come destinazione di backup.
+* Lo storage a oggetti compatibile con S3 è supportato solo per ONTAP Volumes e i carichi di lavoro Kubernetes.
+* DataLock e l'archiviazione non sono supportati per i backup nello storage a oggetti compatibile con S3.
+* Per lo storage a oggetti compatibile con S3, Backup e ripristino crea il bucket. Non puoi utilizzare un bucket esistente né impostare opzioni di crittografia a livello di bucket.
+* Le configurazioni MetroCluster non sono supportate con storage a oggetti compatibile con S3.
 
 
 
@@ -51,7 +65,7 @@ Le seguenti configurazioni non sono supportate:
 [[troubleshooting-notes]]
 == Note sulla risoluzione dei problemi
 
-Tieni presente quanto segue quando usi carichi di lavoro KVM con NetApp Backup e ripristino.
+Tieni presenti queste note quando utilizzi i carichi di lavoro KVM con NetApp Backup and Recovery.
 
 * I backup possono non riuscire se l'agente guest di QEMU non è in esecuzione in una macchina virtuale protetta. Per evitare questo problema, assicurati che il  `qemu-guest-agent` demone sia in esecuzione sulla macchina virtuale prima di avviare il backup.
 

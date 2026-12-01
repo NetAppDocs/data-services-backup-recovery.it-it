@@ -14,12 +14,26 @@ summary: Prima di proteggere le macchine virtuali, esamina le limitazioni note p
 
 
 [role="lead"]
-Esamina queste limitazioni prima di utilizzare NetApp Backup e ripristino per i carichi di lavoro VMware.
+Prima di proteggere le macchine virtuali, comprendi le azioni e le configurazioni che NetApp Backup and Recovery non supporta per i carichi di lavoro VMware.
 
-NetApp Backup e ripristino non supporta le seguenti azioni per i carichi di lavoro VMware:
+NetApp Backup and Recovery non supporta le seguenti azioni e configurazioni per i carichi di lavoro VMware:
 
-* Nella versione di anteprima di Backup and Recovery per la distribuzione locale di NetApp Console, i backup su storage a oggetti sono supportati solo per le destinazioni ONTAP S3 e StorageGRID. L'archiviazione dei backup non è supportata in questa versione di anteprima.
 * Supporto vVol
 * Integrazione e-mail
 * Supporto per il controllo degli accessi basato sui ruoli (RBAC)
+* storage a oggetti compatibile S3
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Limitazioni dello storage a oggetti nella distribuzione locale di NetApp Console
+
+Nella distribuzione locale di NetApp Console, puoi eseguire il backup dei carichi di lavoro in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 e storage a oggetti compatibile con S3. Si applicano le seguenti limitazioni dello storage a oggetti:
+
+* Google Cloud Storage non è supportato come destinazione di backup.
+* Lo storage a oggetti compatibile con S3 è supportato solo per ONTAP Volumes e i carichi di lavoro Kubernetes.
+* DataLock e l'archiviazione non sono supportati per i backup nello storage a oggetti compatibile con S3.
+* Per lo storage a oggetti compatibile con S3, Backup e ripristino crea il bucket. Non puoi utilizzare un bucket esistente né impostare opzioni di crittografia a livello di bucket.
+* Le configurazioni MetroCluster non sono supportate con storage a oggetti compatibile con S3.
 

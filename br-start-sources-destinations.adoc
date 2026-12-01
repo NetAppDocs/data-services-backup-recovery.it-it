@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-sources-destinations.html 
 keywords: supported systems, supported regions, backup destinations, restore destinations, backup sources, secondary system, object storage, Amazon S3, Azure Blob, Google Cloud Storage, StorageGRID, ONTAP S3, Amazon FSx for NetApp ONTAP, Google Cloud NetApp Volumes Flex 
-summary: NetApp Backup and Recovery supporta il backup e il ripristino dei dati in una vasta gamma di sistemi di origine, sistemi secondari e destinazioni di storage a oggetti. 
+summary: Trova i sistemi di origine supportati, i sistemi secondari, le destinazioni di storage a oggetti e le destinazioni di ripristino per le operazioni di backup e ripristino in NetApp Backup and Recovery. 
 ---
 = Destinazioni supportate per backup e ripristino in NetApp Backup and Recovery
 :hardbreaks:
@@ -96,6 +96,16 @@ NOTE: Wasabi è l'unico provider di storage a oggetti compatibile con S3 qualifi
 
 NOTE: I riferimenti a "on-premises ONTAP system" includono i sistemi FAS, AFF e ONTAP Select.
 
+[NOTE]
+====
+Note relative allo storage a oggetti di origine, secondario e di destinazione nella distribuzione locale di NetApp Console:
+
+* La distribuzione locale di NetApp Console supporta solo i sistemi ONTAP on-premises come sistemi di origine e secondari. I sistemi Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP e Google Cloud NetApp Volumes non sono supportati.
+* Google Cloud Storage non è supportato come destinazione di backup. Sono invece supportati Amazon S3, Azure Blob, StorageGRID, ONTAP S3 e lo storage compatibile con S3.
+* Lo storage compatibile con S3 è supportato solo per i volumi ONTAP e i carichi di lavoro Kubernetes.
+
+
+====
 
 
 [[supported-restore-destinations]]
@@ -162,7 +172,7 @@ NOTE: Wasabi è l'unico provider di storage a oggetti compatibile con S3 qualifi
 | Sistema ONTAP in sede 
 
 
-| storage a oggetti compatibile con S3 (solo volumi ONTAP) | Sistema ONTAP in sede | Sistema ONTAP in sede 
+| storage a oggetti compatibile con S3 (solo volumi ONTAP e carichi di lavoro Kubernetes) | Sistema ONTAP in sede | Sistema ONTAP in sede 
 |===
 Queste restrizioni si applicano ai ripristini:
 
@@ -174,3 +184,6 @@ Queste restrizioni si applicano ai ripristini:
 
 
 NOTE: I riferimenti a "on-premises ONTAP system" includono i sistemi FAS, AFF e ONTAP Select.
+
+
+NOTE: Nel deployment locale di NetApp Console, puoi eseguire il ripristino solo su sistemi ONTAP on-premises. I sistemi Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP e Google Cloud NetApp Volumes non sono supportati e non puoi eseguire il ripristino da Google Cloud Storage.

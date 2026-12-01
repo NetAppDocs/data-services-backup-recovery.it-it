@@ -33,7 +33,7 @@ Scegli quale dei due metodi di connessione utilizzerai durante la configurazione
 * *Connessione privata*: utilizza una VPN o ExpressRoute e instrada il traffico attraverso un endpoint privato VNet che utilizza un indirizzo IP privato.
 
 
-Facoltativamente, è possibile connettersi a un sistema ONTAP secondario per i volumi replicati utilizzando anche la connessione pubblica o privata.
+Facoltativamente, puoi connetterti a un sistema ONTAP secondario per i volumi replicati utilizzando la connessione pubblica o privata.
 
 Il diagramma seguente mostra il metodo di *connessione pubblica* e le connessioni che è necessario preparare tra i componenti.  È possibile utilizzare un agente Console installato in locale oppure un agente Console distribuito nella rete virtuale di Azure.
 
@@ -42,6 +42,26 @@ image:diagram_cloud_backup_onprem_azure_public.png["Un diagramma che mostra come
 Il diagramma seguente mostra il metodo di *connessione privata* e le connessioni che è necessario preparare tra i componenti.  È possibile utilizzare un agente Console installato in locale oppure un agente Console distribuito nella rete virtuale di Azure.
 
 image:diagram_cloud_backup_onprem_azure_private.png["Un diagramma che mostra come NetApp Backup and Recovery comunica tramite una connessione privata con i volumi sul cluster e l'archiviazione BLOB di Azure in cui si trovano i file di backup."]
+
+
+
+[[requirements-for-netapp-console-local-deployment]]
+== Requisiti per la distribuzione locale di NetApp Console
+
+La distribuzione locale di NetApp Console non utilizza un agente Console. Se utilizzi Backup and Recovery nella distribuzione locale di NetApp Console, salta le sezioni relative all'agente Console in questa pagina e soddisfa invece i seguenti requisiti.
+
+* *Credenziali*: Aggiungi una credenziale Azure nella distribuzione locale di NetApp Console che abbia accesso alla sottoscrizione di cui esegui il backup.
+* *Autorizzazioni*: La credenziale richiede le autorizzazioni per creare e leggere gli account di storage e le relative chiavi. Se usi un endpoint privato, richiede anche le autorizzazioni per creare endpoint privati, zone DNS private e collegamenti di rete virtuale, nonché per leggere la rete virtuale e la sottorete.
+* *Rete*:
++
+** Le LIF intercluster di ONTAP richiedono l'accesso HTTPS (porta 443) a  `<storage-account>.blob.core.windows.net`, tramite l'endpoint privato se ne utilizzi uno.
+** Il cluster di implementazione locale di NetApp Console necessita dell'accesso HTTPS a `management.azure.com`, `login.microsoftonline.com` e `<storage-account>.blob.core.windows.net`, direttamente o tramite il tuo proxy.
+
+
+* *DataLock e archiviazione*: DataLock e i livelli di archiviazione di Azure sono supportati, come in NetApp Console.
+* *Proxy*: Se hai configurato un proxy nella distribuzione locale di NetApp Console, Backup and Recovery invia le sue richieste ad Azure tramite il proxy. I trasferimenti di dati di backup e ripristino da ONTAP ad Azure Blob storage non usano mai il proxy, quindi assicurati che la rete ONTAP possa raggiungere l'account di archiviazione. A differenza di AWS PrivateLink, il traffico verso un endpoint privato di Azure non viene escluso automaticamente dal proxy. Alcune operazioni di ripristino (esplorazione, ripristino di file e cartelle e scansioni ransomware) inviano il traffico dello storage Azure tramite il proxy. Raggiungono l'endpoint privato solo se il proxy risolve l'account di archiviazione nel relativo indirizzo IP privato.
+* *Endpoint privato di Azure*: consulta <<Preparare Azure Blob come destinazione di backup>> per i requisiti.
+
 
 
 
@@ -256,7 +276,7 @@ ONTAP legge e scrive dati da e verso lo storage a oggetti. Lo storage a oggetti 
 +
 Quando si configura NetApp Backup and Recovery, viene richiesto di specificare lo spazio IP da utilizzare.  Dovresti scegliere lo spazio IP a cui è associato ciascun LIF.  Potrebbe trattarsi dello spazio IP "predefinito" o di uno spazio IP personalizzato creato da te.
 
-* I LIF dei nodi e degli intercluster sono in grado di accedere all'archivio oggetti.
+* I nodi e le interfacce LIF intercluster possono accedere all'archivio di oggetti.
 * I server DNS sono stati configurati per la VM di archiviazione in cui si trovano i volumi.  Scopri come https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["configurare i servizi DNS per l'SVM"^] .
 * Se si utilizza uno spazio IP diverso da quello predefinito, potrebbe essere necessario creare una route statica per accedere allo storage a oggetti.
 * Se necessario, aggiornare le regole del firewall per consentire le connessioni del servizio NetApp Backup and Recovery da ONTAP all'archiviazione degli oggetti tramite la porta 443 e il traffico di risoluzione dei nomi dalla VM di archiviazione al server DNS tramite la porta 53 (TCP/UDP).
@@ -297,6 +317,23 @@ Poiché puoi replicare in Cloud Volumes ONTAP o in sistemi on-premises, verifica
 NetApp Backup and Recovery supporta i criteri di accesso di Azure come modello di autorizzazione. Il modello di autorizzazione Azure role-based access control (Azure RBAC) non è attualmente supportato.
 
 . Se vuoi avere una connessione più sicura tramite l'internet pubblico dal tuo data center on-premises alla VNet, puoi configurare un Azure Private Endpoint nella procedura guidata di attivazione. In questo caso dovrai conoscere la VNet e la Subnet per questa connessione https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-overview["Fare riferimento ai dettagli sull'utilizzo di un endpoint privato"^].
++
+[NOTE]
+====
+Nella distribuzione locale di NetApp Console, quando selezioni una subnet nella procedura guidata di attivazione, Backup and Recovery:
+
+** Crea un endpoint privato per l'account di archiviazione in quella sottorete
+** Crea o riutilizza la zona DNS privata `privatelink.blob.core.windows.net` e aggiunge un record per l'account di archiviazione
+** Collega la zona DNS privata alla rete virtuale
+
+
+ONTAP accede quindi all'account di archiviazione tramite il suo indirizzo IP privato. Se gestisci già autonomamente l'endpoint privato, puoi saltarne la creazione. Si applicano i seguenti requisiti:
+
+** Esiste una connettività di rete privata dal tuo data center alla rete virtuale, ad esempio una VPN o Azure ExpressRoute, per le LIF intercluster di ONTAP.
+** I server DNS che ONTAP utilizza risolvono `<storage-account>.blob.core.windows.net` nell'indirizzo IP dell'endpoint privato, ad esempio inoltrando ad Azure private DNS.
+
+
+====
 
 
 
