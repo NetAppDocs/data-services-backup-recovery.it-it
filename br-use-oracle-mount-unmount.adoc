@@ -37,7 +37,7 @@ Viene visualizzato un elenco di punti di ripristino per quel database.
 . Nella finestra di dialogo che appare, procedi come segue:
 +
 .. Selezionare dall'elenco l'host che deve montare il punto di ripristino.
-.. Selezionare la posizione che Backup e Ripristino devono utilizzare per montare il punto di ripristino.  Per la versione di anteprima, il montaggio dall'archivio oggetti non è supportato.
+.. Seleziona la posizione che Backup and Recovery deve utilizzare per montare il punto di ripristino. Il montaggio dall'archivio di oggetti non è supportato.
 +
 Viene visualizzato il percorso di montaggio che Backup e Ripristino devono utilizzare.
 

@@ -69,7 +69,7 @@ Utilizza NetApp Backup and Recovery per raggiungere i seguenti obiettivi:
 ** Fare riferimento alink:br-use-hyperv-protect-overview.html["Proteggere i carichi di lavoro Hyper-V"] .
 
 
-* *Carichi di lavoro Oracle Database (anteprima)*:
+* *Carichi di lavoro di Oracle Database*:
 +
 ** Eseguire il backup e il ripristino di database e registri
 ** Utilizzare gruppi di protezione per gestire le attività di backup
@@ -189,7 +189,7 @@ NetApp Backup and Recovery protegge i seguenti tipi di carichi di lavoro:
 * VM e datastore VMware
 * Carichi di lavoro KVM
 * Carichi di lavoro Hyper-V
-* Carichi di lavoro di Oracle Database (anteprima)
+* carichi di lavoro di Oracle Database
 * Carichi di lavoro Kubernetes
 
 

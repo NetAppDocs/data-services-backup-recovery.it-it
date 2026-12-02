@@ -197,7 +197,7 @@ sidebar:
           url: "/br-use-hyperv-restore.html"
         - title: Ripristinare file e cartelle di Hyper-V
           url: "/br-use-hyper-v-restore-guest-files-and-folders.html"
-    - title: Proteggi i carichi di lavoro Oracle Database (Preview)
+    - title: Proteggi i carichi di lavoro Oracle Database
       entries:
       - title: Panoramica sulla protezione dei carichi di lavoro del database Oracle
         url: "/br-use-oracle-protect-overview.html"

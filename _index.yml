@@ -85,7 +85,7 @@ indexpage:
       url: "/br-use-hyperv-backup.html"
     - title: Ripristinare i carichi di lavoro Hyper-V
       url: "/br-use-hyperv-restore.html"
-  - title: Proteggi i carichi di lavoro Oracle Database (anteprima)
+  - title: Proteggi i carichi di lavoro Oracle Database
     links:
     - title: Panoramica sulla protezione dei carichi di lavoro del database Oracle
       url: "/br-use-oracle-protect-overview.html"
