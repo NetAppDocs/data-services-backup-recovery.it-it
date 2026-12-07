@@ -48,7 +48,11 @@ Informazioni richieste per l'utilizzo di chiavi gestite dal cliente per la critt
 
 Per le licenze NetApp Backup and Recovery PAYGO, è disponibile un abbonamento alla console in AWS Marketplace che consente le distribuzioni di Cloud Volumes ONTAP e NetApp Backup and Recovery.  Devi https://aws.amazon.com/marketplace/pp/prodview-oorxakq6lq7m4?sr=0-8&ref_=beagle&applicationId=AWSMPContessa["iscriviti a questo abbonamento NetApp Console"^] prima di abilitare NetApp Backup and Recovery.  La fatturazione per NetApp Backup and Recovery avviene tramite questo abbonamento.
 
-Per un contratto annuale che consente di eseguire il backup sia dei dati Cloud Volumes ONTAP che dei dati ONTAP locali, è necessario abbonarsi da https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["Pagina AWS Marketplace"^] poi https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["associa l'abbonamento alle tue credenziali AWS"^] .
+NetApp offre due opzioni di implementazione in AWS Marketplace che ti consentono di eseguire il backup dei dati di Cloud Volumes ONTAP e dei dati on-premises:
+
+* Se distribuisci Cloud Volumes ONTAP tramite link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html["Inserzione autonoma nell'AWS Marketplace"], puoi utilizzare separatamente tale licenza per l'abbonamento. Devi convertire la licenza autonoma dal piano Professional al piano Essentials per poter utilizzare due licenze.
+* Se utilizzi link:https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["NetApp Intelligent Services elenco"^], iscriviti tramite quell'elenco quindi https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["associa l'abbonamento alle tue credenziali AWS"^]. Con questa opzione, puoi avere una sola licenza associata alle credenziali AWS.
+
 
 Per un contratto annuale che ti consente di raggruppare Cloud Volumes ONTAP e NetApp Backup and Recovery, devi configurare il contratto annuale quando crei un sistema Cloud Volumes ONTAP. Questa opzione non ti consente di eseguire il backup dei dati on-premises.
 
