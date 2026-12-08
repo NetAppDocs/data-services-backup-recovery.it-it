@@ -30,7 +30,7 @@ Per i dettagli sulla distribuzione locale di NetApp Console, consulta  https://d
 
 In questa versione, NetApp Backup and Recovery introduce il seguente miglioramento per i carichi di lavoro Kubernetes:
 
-* *Supporto GA per le risorse air-gapped*: se esegui NetApp Backup and Recovery in una distribuzione locale di NetApp Console, puoi individuare, proteggere e ripristinare le risorse Kubernetes air-gapped. Questa funzionalità non è più in anteprima ed è ora generalmente disponibile per questa versione.
+* *Supporto GA per risorse isolate*: se esegui NetApp Backup and Recovery in NetApp Console local deployment, puoi rilevare, proteggere e ripristinare le risorse Kubernetes isolate. Questa funzionalità non è più in anteprima ed è ora generalmente disponibile per questa versione.
 
 
 Per dettagli sulla protezione dei carichi di lavoro Kubernetes, fare riferimento a https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["Scopri come proteggere i carichi di lavoro Kubernetes con NetApp Backup and Recovery"^].
